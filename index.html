@@ -128,15 +128,17 @@
         linear-gradient(135deg, #fffaf1 0%, #ffffff 58%, #f6efe0 100%);
       border-bottom: 1px solid var(--border);
     }
-    .hero-grid {
+    .hero-stack {
       min-height: 600px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 40px;
-      padding: 48px 0 56px;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 0 54px;
+      min-width: 0;
+      max-width: 100%;
     }
-    .hero-copy, .hero-showcase { min-width: 0; max-width: 100%; }
     .eyebrow {
       display: inline-block;
       background: #e6f3ea;
@@ -148,33 +150,53 @@
       letter-spacing: 0.11em;
       text-transform: uppercase;
     }
-    h1 {
-      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
-      line-height: 1.02;
-      letter-spacing: -0.04em;
-      margin: 18px 0 16px;
+
+    /* Professional Brand Logo Card on Top */
+    .hero-logo-box {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 26px;
+      margin: 14px 0 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    h1 span { color: var(--green); }
-    .hero p {
-      max-width: 520px;
-      color: var(--muted);
-      font-size: 1.08rem;
-      line-height: 1.75;
-      margin: 0;
+    .hero-logo-box img {
+      max-width: 230px;
+      max-height: 120px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
+    .hero-logo-sub {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
-    /* Product Slider Showcase */
+    /* Product Slider Showcase Just Below Logo */
     .hero-showcase {
       display: flex;
       flex-direction: column;
       align-items: center;
       width: 100%;
+      max-width: 430px;
+      min-width: 0;
     }
     .slider-card {
       position: relative;
       width: 100%;
-      max-width: 430px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 26px;
@@ -284,7 +306,6 @@
     /* Marketplace Buttons Below Slider */
     .showcase-links {
       width: 100%;
-      max-width: 430px;
       margin-top: 16px;
       text-align: center;
     }
@@ -461,9 +482,9 @@
       nav { gap: 8px; }
       nav a:not(.pill) { display: none; }
       .pill { padding: 9px 14px; font-size: 0.84rem; }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); text-align: center; padding: 32px 0 42px; gap: 28px; }
-      .hero p { margin-left: auto; margin-right: auto; font-size: 1rem; }
-      .actions { justify-content: center; }
+      .hero-stack { padding: 28px 0 42px; }
+      .hero-logo-box { padding: 16px 20px; margin: 12px 0 14px; }
+      .hero-logo-box img { max-width: 195px; max-height: 98px; }
       .slider-viewport { height: 300px; }
       .slide { padding: 8px 38px; }
       .slide img { max-height: 245px; }
@@ -501,17 +522,14 @@
 </header>
 
 <main>
-  <!-- Hero Section with Auto-Sliding Product Photos & Amazon/Flipkart/Instagram Buttons -->
+  <!-- Hero Section: Logo on Top, Product Slider Just Below Logo, Then Amazon/Flipkart/Instagram Buttons -->
   <section class="hero" id="home">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">A deliciously crunchy snack</span>
-        <h1>Pure Swaad.<br><span>Pure Maza!</span></h1>
-        <p>Enjoy the irresistible crunch of Mova Crunch Okra Chips. A tasty vacuum-fried veggie snack for your tea-time, breaks, and sharing moments.</p>
-        <div class="actions">
-          <a class="btn primary" href="#products">Explore Okra Chips</a>
-          <a class="btn secondary" href="https://wa.me/919008108866?text=Hello%20Mova%20Crunch%2C%20please%20help%20me%20with%20an%20order." target="_blank" rel="noopener">WhatsApp Us</a>
-        </div>
+    <div class="wrap hero-stack">
+      <span class="eyebrow">A deliciously crunchy snack</span>
+
+      <div class="hero-logo-box">
+        <img src="mova-crunch-logo.png" alt="Mova Crunch Official Logo">
+        <span class="hero-logo-sub">Vacuum Fried Veggie Chips</span>
       </div>
 
       <div class="hero-showcase">
@@ -523,27 +541,27 @@
             <div class="slider-track" id="sliderTrack">
               <div class="slide">
                 <img src="assets/MOVA Crunch Okra Chips Pouch.png" alt="Mova Crunch Okra Chips Front Pack 45g">
-                <div class="slide-fallback"><strong>Mova Crunch Okra Chips</strong><span>Upload <code>assets/okra-front.png</code></span></div>
+                <div class="slide-fallback"><strong>Mova Crunch Okra Chips</strong><span>Image not found</span></div>
                 <span class="slide-caption">Front Pack &bull; 45g</span>
               </div>
               <div class="slide">
                 <img src="assets/Gemini_Generated_Image_asmaxmasmaxmasma.png" alt="Mova Crunch Okra Chips Back Pack Details">
-                <div class="slide-fallback"><strong>Back Pack Details</strong><span>Upload <code>assets/okra-back.png</code></span></div>
+                <div class="slide-fallback"><strong>Back Pack Details</strong><span>Image not found</span></div>
                 <span class="slide-caption">Back Pack Details</span>
               </div>
               <div class="slide">
                 <img src="assets/20261209_112712.jpg" alt="Mova Crunch Okra Chips Nutritional Information">
-                <div class="slide-fallback"><strong>Nutritional Information</strong><span>Upload <code>assets/okra-nutrition.jpg</code></span></div>
+                <div class="slide-fallback"><strong>Nutritional Information</strong><span>Image not found</span></div>
                 <span class="slide-caption">Nutritional Information</span>
               </div>
               <div class="slide">
-                <img src="asset/20261209_112554.jpg" alt="Mova Crunch Okra Chips Ingredients">
-                <div class="slide-fallback"><strong>Ingredients &amp; Quality</strong><span>Upload <code>assets/20261209_112554.jpg</code></span></div>
+                <img src="assets/20261209_112554.jpg" alt="Mova Crunch Okra Chips Ingredients">
+                <div class="slide-fallback"><strong>Ingredients &amp; Quality</strong><span>Image not found</span></div>
                 <span class="slide-caption">Ingredients &amp; Quality</span>
               </div>
               <div class="slide">
                 <img src="assets/20261209_113734.jpg" alt="Mova Crunch FSSAI License and Marketed By Details">
-                <div class="slide-fallback"><strong>FSSAI &amp; Marketed By</strong><span>Upload <code>assets/okra-fssai.jpg</code></span></div>
+                <div class="slide-fallback"><strong>FSSAI &amp; Marketed By</strong><span>Image not found</span></div>
                 <span class="slide-caption">FSSAI Certified &bull; Bengaluru</span>
               </div>
             </div>
