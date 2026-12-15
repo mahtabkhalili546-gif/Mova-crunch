@@ -123,19 +123,19 @@
     .hero {
       overflow: hidden;
       background:
-        radial-gradient(circle at 84% 18%, #f8e5b4 0%, transparent 32%),
-        radial-gradient(circle at 10% 85%, #eaf4ec 0%, transparent 34%),
-        linear-gradient(135deg, #fffaf1 0%, #ffffff 58%, #f6efe0 100%);
+        radial-gradient(circle at 84% 16%, #f8e5b4 0%, transparent 34%),
+        radial-gradient(circle at 12% 82%, #e3f2e7 0%, transparent 38%),
+        linear-gradient(155deg, #fffaf1 0%, #ffffff 55%, #f5ede0 100%);
       border-bottom: 1px solid var(--border);
     }
     .hero-stack {
-      min-height: 600px;
+      min-height: 620px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 40px 0 54px;
+      padding: 34px 0 56px;
       min-width: 0;
       max-width: 100%;
     }
@@ -143,49 +143,148 @@
       display: inline-block;
       background: #e6f3ea;
       color: var(--green);
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 99px;
       font-size: 0.76rem;
       font-weight: 900;
       letter-spacing: 0.11em;
       text-transform: uppercase;
     }
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.15rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 14px 0 6px;
+      color: var(--ink);
+    }
+    .hero-title span {
+      color: var(--green);
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 6px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
 
-    /* Professional Brand Logo Card on Top */
-    .hero-logo-box {
+    /* Live Falling Okra Chips & Bowl Stage (Replaces Large Logo Box) */
+    .bowl-stage {
+      position: relative;
       width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 20px 26px;
-      margin: 14px 0 18px;
-      box-shadow: var(--shadow-md);
+      max-width: 440px;
+      height: 365px;
+      margin: 6px auto 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-radius: 28px;
     }
-    .hero-logo-box img {
-      max-width: 230px;
-      max-height: 120px;
-      width: auto;
+    .bowl-glow {
+      position: absolute;
+      bottom: 18px;
+      width: 310px;
+      height: 140px;
+      background: radial-gradient(ellipse at center, rgba(23, 107, 69, 0.16) 0%, rgba(233, 189, 101, 0.12) 50%, transparent 75%);
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .falling-chips-layer {
+      position: absolute;
+      inset: 0 0 95px 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .falling-chip {
+      position: absolute;
+      top: -65px;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 8px 10px rgba(22, 42, 26, 0.22));
+      animation: chipDropFall linear forwards;
+    }
+    @keyframes chipDropFall {
+      0% {
+        transform: translate3d(0, -20px, 0) rotate(var(--r-start)) scale(0.88);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      84% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x), 245px, 0) rotate(var(--r-end)) scale(0.95);
+        opacity: 0;
+      }
+    }
+    .bowl-wrapper {
+      position: relative;
+      z-index: 3;
+      width: 325px;
+      max-width: 88%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bowl-wrapper.catch-bounce {
+      transform: scale(1.022, 0.982);
+    }
+    .bowl-wrapper img {
+      width: 100%;
       height: auto;
-      object-fit: contain;
       display: block;
+      object-fit: contain;
+      /* Blends white background of bowl image seamlessly with light hero canvas */
+      mix-blend-mode: multiply;
+      filter: contrast(1.03) saturate(1.06);
+      user-select: none;
+      -webkit-user-drag: none;
     }
-    .hero-logo-sub {
-      font-size: 0.76rem;
+    .bowl-shadow {
+      width: 76%;
+      height: 16px;
+      margin-top: -10px;
+      background: radial-gradient(ellipse at center, rgba(20, 32, 24, 0.26) 0%, transparent 72%);
+      border-radius: 50%;
+    }
+    .bowl-badge {
+      position: relative;
+      z-index: 4;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--green);
+      box-shadow: var(--shadow-sm);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1ea35a;
+      box-shadow: 0 0 0 3px rgba(30, 163, 90, 0.22);
     }
 
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
-    /* Product Slider Showcase Just Below Logo */
+    /* Product Slider Showcase Just Below Bowl */
     .hero-showcase {
       display: flex;
       flex-direction: column;
@@ -306,7 +405,7 @@
     /* Marketplace Buttons Below Slider */
     .showcase-links {
       width: 100%;
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: center;
     }
     .showcase-label {
@@ -482,9 +581,21 @@
       nav { gap: 8px; }
       nav a:not(.pill) { display: none; }
       .pill { padding: 9px 14px; font-size: 0.84rem; }
-      .hero-stack { padding: 28px 0 42px; }
-      .hero-logo-box { padding: 16px 20px; margin: 12px 0 14px; }
-      .hero-logo-box img { max-width: 195px; max-height: 98px; }
+      .hero-stack { padding: 26px 0 42px; }
+      .bowl-stage { height: 325px; margin: 4px auto 14px; }
+      .bowl-wrapper { width: 280px; }
+      @keyframes chipDropFall {
+        0% {
+          transform: translate3d(0, -20px, 0) rotate(var(--r-start)) scale(0.84);
+          opacity: 0;
+        }
+        12% { opacity: 1; }
+        84% { opacity: 1; }
+        100% {
+          transform: translate3d(var(--drift-x), 210px, 0) rotate(var(--r-end)) scale(0.9);
+          opacity: 0;
+        }
+      }
       .slider-viewport { height: 300px; }
       .slide { padding: 8px 38px; }
       .slide img { max-height: 245px; }
@@ -499,6 +610,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      .falling-chips-layer { display: none; }
     }
   </style>
 </head>
@@ -522,14 +634,28 @@
 </header>
 
 <main>
-  <!-- Hero Section: Logo on Top, Product Slider Just Below Logo, Then Amazon/Flipkart/Instagram Buttons -->
+  <!-- Hero Section: Live Falling Okra Chips Into Bowl, Product Slider Below, Then Market Buttons -->
   <section class="hero" id="home">
     <div class="wrap hero-stack">
-      <span class="eyebrow">A deliciously crunchy snack</span>
+      <span class="eyebrow">100% Real Vacuum Fried Veggie Chips</span>
+      <h1 class="hero-title">Crispy <span>Okra Crunch</span> in Every Bite</h1>
+      <p class="hero-subtitle">Pure Swaad, Pure Maza — naturally crunchy, lightly seasoned, and crafted for guilt-free snacking.</p>
 
-      <div class="hero-logo-box">
-        <img src="mova-crunch-logo.png" alt="Mova Crunch Official Logo">
-        <span class="hero-logo-sub">Vacuum Fried Veggie Chips</span>
+      <!-- Live Falling Okra Bowl Animation -->
+      <div class="bowl-stage" id="okraBowlStage" aria-label="Crispy Okra Chips falling into bowl">
+        <div class="bowl-glow"></div>
+        <div class="falling-chips-layer" id="fallingChipsLayer"></div>
+
+        <div class="bowl-wrapper" id="bowlWrapper">
+          <!-- Save your uploaded bowl image as assets/okra-bowl.png -->
+          <img src="assets/okra-bowl-png" alt="Bowl full of crispy Mova Crunch Okra Chips">
+          <div class="bowl-shadow"></div>
+        </div>
+
+        <div class="bowl-badge">
+          <span class="live-dot"></span>
+          <span>Freshly Vacuum Fried &bull; Zero Preservatives</span>
+        </div>
       </div>
 
       <div class="hero-showcase">
@@ -714,6 +840,106 @@
 </footer>
 
 <script>
+  /* 1. Live Falling Okra Chips Animation */
+  (function () {
+    const chipsLayer = document.getElementById('fallingChipsLayer');
+    const bowlWrapper = document.getElementById('bowlWrapper');
+    if (!chipsLayer || !bowlWrapper) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function createOkraChipSVG(variant) {
+      const gid = 'okraGrad_' + Math.random().toString(36).slice(2, 8);
+      if (variant === 0) {
+        // Crispy Okra Pod Piece
+        return `
+          <svg width="26" height="62" viewBox="0 0 32 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6fa82f"/>
+                <stop offset="52%" stop-color="#3c7a1e"/>
+                <stop offset="100%" stop-color="#265412"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 4C15 2 19 3 21 6L26 58C26.5 65 22 72 16 72C10 72 6 65 6.5 58L11 6C11.2 4.8 11.5 4.3 12 4Z" fill="url(#${gid})" stroke="#234811" stroke-width="1.4"/>
+            <path d="M14 7L12.5 66" stroke="#a6cf53" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+            <path d="M18.5 7L20 66" stroke="#85b537" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+            <circle cx="13" cy="22" r="1.3" fill="#e6c84f"/>
+            <circle cx="19" cy="34" r="1.4" fill="#e6c84f"/>
+            <circle cx="15" cy="48" r="1.2" fill="#e6c84f"/>
+            <circle cx="18" cy="57" r="1.3" fill="#d9b43b"/>
+          </svg>`;
+      } else if (variant === 1) {
+        // Angled Crispy Okra Chip
+        return `
+          <svg width="24" height="56" viewBox="0 0 30 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7ab336"/>
+                <stop offset="55%" stop-color="#458222"/>
+                <stop offset="100%" stop-color="#2a5914"/>
+              </linearGradient>
+            </defs>
+            <rect x="7" y="4" width="16" height="60" rx="7.5" fill="url(#${gid})" stroke="#264c12" stroke-width="1.3"/>
+            <line x1="12" y1="9" x2="12" y2="59" stroke="#b3d962" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+            <line x1="18" y1="9" x2="18" y2="59" stroke="#92bf41" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="14" cy="19" r="1.3" fill="#ebd057"/>
+            <circle cx="16" cy="41" r="1.4" fill="#ebd057"/>
+          </svg>`;
+      } else {
+        // Cross-section Okra Star Slice
+        return `
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="16,2 25,6 30,15 26,25 16,30 6,25 2,15 7,6" fill="#4f8f26" stroke="#264d12" stroke-width="1.6"/>
+            <circle cx="16" cy="16" r="9" fill="#9bc74c"/>
+            <circle cx="16" cy="10" r="1.8" fill="#fff6d6"/>
+            <circle cx="21" cy="14" r="1.8" fill="#fff6d6"/>
+            <circle cx="19" cy="21" r="1.8" fill="#fff6d6"/>
+            <circle cx="13" cy="21" r="1.8" fill="#fff6d6"/>
+            <circle cx="11" cy="14" r="1.8" fill="#fff6d6"/>
+          </svg>`;
+      }
+    }
+
+    function spawnFallingChip() {
+      if (document.hidden) return;
+
+      const chip = document.createElement('div');
+      chip.className = 'falling-chip';
+
+      // Spawn directly above the bowl's opening (center 28% to 72%)
+      const startLeft = 28 + Math.random() * 44;
+      const driftX = (Math.random() - 0.5) * 36;
+      const rStart = Math.floor((Math.random() - 0.5) * 70);
+      const rEnd = rStart + (Math.random() > 0.5 ? 1 : -1) * (95 + Math.floor(Math.random() * 110));
+      const duration = 1.45 + Math.random() * 0.65;
+      const variant = Math.random() < 0.78 ? (Math.random() < 0.5 ? 0 : 1) : 2;
+
+      chip.style.left = startLeft + '%';
+      chip.style.setProperty('--drift-x', driftX + 'px');
+      chip.style.setProperty('--r-start', rStart + 'deg');
+      chip.style.setProperty('--r-end', rEnd + 'deg');
+      chip.style.animationDuration = duration + 's';
+      chip.innerHTML = createOkraChipSVG(variant);
+
+      chipsLayer.appendChild(chip);
+
+      // Trigger subtle catch bounce when chip lands inside bowl
+      const impactTime = duration * 840;
+      setTimeout(() => {
+        bowlWrapper.classList.add('catch-bounce');
+        setTimeout(() => bowlWrapper.classList.remove('catch-bounce'), 170);
+      }, impactTime);
+
+      chip.addEventListener('animationend', () => chip.remove());
+    }
+
+    // Start smooth continuous stream of falling okra chips
+    spawnFallingChip();
+    setTimeout(spawnFallingChip, 320);
+    setInterval(spawnFallingChip, 620);
+  })();
+
+  /* 2. Product Showcase Slider */
   (function () {
     const track = document.getElementById('sliderTrack');
     const slides = track ? Array.from(track.children) : [];
@@ -723,78 +949,4 @@
 
     slides.forEach((slide) => {
       const img = slide.querySelector('img');
-      if (!img) return;
-      img.addEventListener('error', () => slide.classList.add('img-error'));
-      if (img.complete && img.naturalWidth === 0) slide.classList.add('img-error');
-    });
-
-    let currentIndex = 0;
-    let autoPlayTimer = null;
-
-    slides.forEach((_, idx) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'dot' + (idx === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
-      dot.addEventListener('click', () => {
-        goToSlide(idx);
-        restartAutoPlay();
-      });
-      dotsWrap.appendChild(dot);
-    });
-
-    const dots = Array.from(dotsWrap.children);
-
-    function goToSlide(index) {
-      currentIndex = (index + slides.length) % slides.length;
-      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
-      dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-    }
-
-    function startAutoPlay() {
-      stopAutoPlay();
-      autoPlayTimer = setInterval(() => goToSlide(currentIndex + 1), 3200);
-    }
-
-    function stopAutoPlay() {
-      if (autoPlayTimer) clearInterval(autoPlayTimer);
-    }
-
-    function restartAutoPlay() {
-      stopAutoPlay();
-      startAutoPlay();
-    }
-
-    sliderCard.querySelector('.prev').addEventListener('click', () => {
-      goToSlide(currentIndex - 1);
-      restartAutoPlay();
-    });
-
-    sliderCard.querySelector('.next').addEventListener('click', () => {
-      goToSlide(currentIndex + 1);
-      restartAutoPlay();
-    });
-
-    sliderCard.addEventListener('mouseenter', stopAutoPlay);
-    sliderCard.addEventListener('mouseleave', startAutoPlay);
-
-    let touchStartX = 0;
-    track.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      stopAutoPlay();
-    }, { passive: true });
-
-    track.addEventListener('touchend', (e) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 40) {
-        goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
-      }
-      startAutoPlay();
-    }, { passive: true });
-
-    startAutoPlay();
-  })();
-</script>
-
-</body>
-</html>
+      if
